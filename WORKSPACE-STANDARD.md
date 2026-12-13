@@ -25,6 +25,9 @@ A complete worked example lives in [`example/acme-shop/workspace/`](example/acme
 4. Ask the owner only what you cannot find yourself, and never in a way that blocks (§12).
 5. Write everything into files first. Summarise in chat afterwards.
 
+For day-to-day work after the bootstrap, the skill in `skills/workspace-standard/` is the working form of this
+document. It points to the sections here when a task needs them, so a session does not read 73 KB to file a record.
+
 Where this standard and a project's own repository disagree, **the repository wins** for anything about its code.
 This standard governs only the workspace.
 
@@ -697,6 +700,10 @@ Enforce the rule on the machine itself, in three layers, each silent unless need
   in the same workspace. No role keeps the bare `RESUME-HERE.md`: it becomes a short index, one row per role file,
   with its owner and last update. **README's read order names every role file.** *One role's entry point was
   unreachable from the README for weeks.*
+- **A role that is an area of work becomes a stream folder:** `streams/<stream>/README.md` (scope, files, contracts,
+  tests) and `STATUS.md` (now, open problems, next, branch), with `RESUME-HERE.md` as the index and a contracts map of
+  what the streams share (skill, sections 4 and 5). When tools such as Codex or Antigravity take turns with Claude,
+  the read order lives in `AGENTS.md`, which every tool loads, and the README links to it.
 
 **Commitments and authority**
 - **"I am clear of the workspace" is a commitment, not a status report.** Once another session acts on it, going back
@@ -841,6 +848,9 @@ Run each item; do not assume it. Run commands from a script or by absolute path 
       key, dump or `.ovpn` file is tracked or staged.
 - [ ] Every register has its kind header and is within budget: `wc -l RESUME-HERE.md` under about 150. The newest
       date inside `RESUME-HERE.md` equals its "last checked".
+- [ ] `python3 -I skills/workspace-standard/scripts/check-workspace.py <workspace>` (from a clone of this standard)
+      reports 0 errors: no stray top-level files, no dated names outside `records/` or `reports/`, no empty folders,
+      no names that differ only by case, entry points within budget. Its `--self-test` passes first.
 - [ ] No live document links to a retired file. Grep the retired file's name.
 - [ ] Every tool runs from its new location (one real invocation each).
 - [ ] The machine's disk guard (§10) is installed and live: its check passes. If it is not, `THIS-MACHINE.md` says
@@ -1372,3 +1382,4 @@ When a rule here turns out wrong, change it, add a dated line below, and record 
 | 2026-10-13 | version 2.1. **Added:** where a run writes, because a session can end at any moment; stop records that cover every related repository and the files outside git, and say whether resuming needs the owner; a planned machine move (**Resuming on another machine**); reading an extract before deleting its source; two anti-patterns |
 | 2026-10-20 | §10 **The laptop's disk is a consumable**: heavy work runs on a development server. It is enforced on the machine by a user-level `CLAUDE.md` warning, a `PreToolUse` guard and a write-rate alarm whose brake reaches every session; the alarm is calibrated on the machine's own log. §16 step 2 measures the SSD's writes, §17 checks the guard, and §19 gains two anti-patterns. After a laptop wrote 1.77 TB in a day and a test database left running wrote about 760 GB in a night |
 | 2026-11-20 | §8 **Enforce it mechanically**: a plaintext ssh/sudo password reached a pushed file through an "allow always" list although the prose rule existed. §18 gains `.githooks/pre-commit` and `.github/workflows/scan-secrets.yml`; `scan-secrets.sh` also matches `SSHPASS=`, an echoed `chpasswd` password and an echoed `sudo -S` password, with 12 self-test fakes; §16 step 8, §17 and §19 follow |
+| 2026-12-13 | **Added** `skills/workspace-standard/`, the standard's working form as an agent skill, and `check-workspace.py` (§17). §11: a role that is an area of work becomes a stream folder with `README.md` and `STATUS.md`, `RESUME-HERE.md` its index, plus a contracts map; with several AI tools the read order lives in `AGENTS.md`. After a workspace whose entry point had grown into a 111-line log, with seven empty stream folders and rules in six files, made every session in three tools re-read the project; and another workspace's entry point reached 3,255 lines |

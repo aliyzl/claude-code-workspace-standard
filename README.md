@@ -16,6 +16,11 @@ Give your agent one line:
 The standard is self-contained. The agent needs nothing else, apart from your own preferences (language, timezone,
 commit identity), which it reads from your `CLAUDE.md` or memory, or asks you for (§0.1).
 
+For everyday work, install the skill in [`skills/workspace-standard/`](skills/workspace-standard/SKILL.md) instead
+of having every session read the whole standard. It is the standard's working form: what to read, where a file goes,
+streams, the contracts map, handing over between tools, and a check script that costs no tokens. It works in Claude
+Code, Codex and Antigravity.
+
 ## Make it yours
 
 The standard is generic and meant to be shared. Do not fork it to add your preferences. Keep them in **a private
@@ -33,6 +38,7 @@ layout, and §18 has the `OWNER-PROFILE.md` template.
 | --- | --- |
 | [`WORKSPACE-STANDARD.md`](WORKSPACE-STANDARD.md) | the standard: layout, document kinds, rules, secrets, git, Claude memory, multi-session work, a bootstrap procedure, a verification checklist and copy-ready templates |
 | [`example/`](example/README.md) | a fully worked, fictional workspace (`acme-shop`) after its first three days, mapped rule by rule to the standard |
+| [`skills/workspace-standard/`](skills/workspace-standard/SKILL.md) | the working form of the standard as an agent skill, with `scripts/check-workspace.py`, a layout check that proves it can fail |
 
 ## The ideas in one screen
 
