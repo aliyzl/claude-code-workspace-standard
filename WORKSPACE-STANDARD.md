@@ -740,6 +740,19 @@ Enforce the rule on the machine itself, in three layers, each silent unless need
   point, and ask". Reading it literally once cut a review's fix round, and its work was repeated.*
 - **The owner's machine is the owner's.** Editing a shell profile, global git config or `~/.claude` needs their word.
   Record the workaround per command in `THIS-MACHINE.md` instead.
+- **Check before claiming.**
+  - Every claim the owner will act on is either marked checked, with its source (a file, a code line, a count), or
+    said openly to be a guess.
+  - A list or classification that a recommendation rests on is verified item by item against its sources. One
+    pattern is never applied to all of them.
+  - Before sending, run your own "are you sure?" pass. After a compaction, prefer the files to your memory of them.
+  - Answer a challenge from the evidence, never from the framing of the question. A language model writes a checked
+    sentence and a guess in the same confident tone, and it leans towards the user's framing. The same pressure can
+    make it take back a correct claim when asked "are you sure?".
+  - The better question from the owner is "what is the source?".
+  - *Asked "are you sure?" several times in a row, an agent found each time that claims stated as facts were unchecked
+    guesses. It had said seven questions for a business manager "come from the data", and four could not: the old
+    system kept no trace of them, or the fact was in the live system and not in the code copy.*
 
 ---
 
